@@ -1,0 +1,49 @@
+{
+  "report_date": "2026-12-22",
+  "generated_at": "2026-12-22T09:20:16.982320Z",
+  "totals": {
+    "processed_events": 20,
+    "error_and_critical_events": 4,
+    "warning_events": 5,
+    "info_events": 11,
+    "rejected_malformed_events": 2,
+    "duplicates_skipped": 1,
+    "processing_failures_retried": 3,
+    "dlq_messages": 1
+  },
+  "by_severity": {
+    "ERROR": 4,
+    "INFO": 11,
+    "WARNING": 5
+  },
+  "by_service": {
+    "auth-service": 8,
+    "inventory-service": 3,
+    "order-service": 3,
+    "payment-service": 3,
+    "shipping-service": 3
+  },
+  "errors_by_service": {
+    "auth-service": 1,
+    "inventory-service": 1,
+    "payment-service": 1,
+    "shipping-service": 1
+  },
+  "errors_by_category": {
+    "auth": 1,
+    "database": 1,
+    "payment": 1,
+    "validation": 1
+  },
+  "rejected_by_reason": {
+    "malformed_json": 1,
+    "missing_fields": 1
+  },
+  "dlq_sample": [
+    {
+      "message_id": "msg-0024-81c477",
+      "receive_count": 3,
+      "event_id": "evt-transient-retry"
+    }
+  ]
+}

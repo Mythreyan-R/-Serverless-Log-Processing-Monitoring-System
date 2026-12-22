@@ -1,0 +1,21 @@
+{
+  "event_id": "evt-988420cadec0",
+  "timestamp": "2026-12-22T10:04:32Z",
+  "service": "auth-service",
+  "severity": "ERROR",
+  "message": "Authentication token validation failed",
+  "user_id": "usr-5554",
+  "trace_id": "trc-3660e7e2",
+  "metadata": {
+    "region": "us-east-1",
+    "env": "local-sim"
+  },
+  "status": "processed",
+  "is_error": true,
+  "is_warning": false,
+  "error_category": "auth",
+  "message_id": "msg-0017-adc229",
+  "receive_count": 1,
+  "raw_key": "raw/2026/12/22/auth-service/evt-988420cadec0.json",
+  "processed_at": "2026-12-22T09:20:16.542548Z"
+}

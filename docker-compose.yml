@@ -1,0 +1,21 @@
+services:
+  localstack:
+    image: localstack/localstack:3.8
+    container_name: log-monitor-localstack
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      - SERVICES=s3,sqs,lambda,logs,cloudwatch,iam
+      - DEBUG=0
+      - AWS_DEFAULT_REGION=us-east-1
+      - LAMBDA_EXECUTOR=local
+    volumes:
+      - localstack-data:/var/lib/localstack
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  localstack-data:

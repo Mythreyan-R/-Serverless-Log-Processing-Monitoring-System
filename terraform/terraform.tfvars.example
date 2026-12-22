@@ -1,0 +1,8 @@
+aws_region           = "us-east-1"
+project_name          = "ecommerce-log-monitor"
+environment           = "local-sim"
+log_retention_days    = 14
+s3_expiration_days    = 30
+dlq_max_receive_count = 3
+error_alarm_threshold = 5
+cloudwatch_namespace  = "EcommerceLogMonitor"

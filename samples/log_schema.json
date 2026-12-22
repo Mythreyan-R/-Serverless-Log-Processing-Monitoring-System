@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EcommerceLogEvent",
+  "description": "Structured JSON log event schema for the Serverless Log Processing & Monitoring System.",
+  "type": "object",
+  "required": ["event_id", "timestamp", "service", "severity", "message"],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier used for idempotency / duplicate detection."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp when the event occurred."
+    },
+    "service": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of the emitting microservice (e.g., auth-service, order-service)."
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["INFO", "WARNING", "ERROR", "CRITICAL"],
+      "description": "Log severity level."
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable description of the event."
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Optional identifier for the customer associated with the event."
+    },
+    "order_id": {
+      "type": "string",
+      "description": "Optional identifier for the order associated with the event."
+    },
+    "trace_id": {
+      "type": "string",
+      "description": "Optional distributed trace identifier."
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional structured key-value context for debugging."
+    }
+  },
+  "additionalProperties": true
+}
