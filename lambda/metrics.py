@@ -67,6 +67,12 @@ class MetricsEmitter:
                 }
                 for name, value in non_zero.items()
             ]
-            self._cw.put_metric_data(Namespace=self.namespace, MetricData=metric_data)
+            try:
+                self._cw.put_metric_data(Namespace=self.namespace, MetricData=metric_data)
+            except Exception as exc:  # noqa: BLE001 — never fail log ingestion on metric publish
+                logger.warning(
+                    "metrics_publish_failed %s",
+                    json.dumps({"namespace": self.namespace, "error": str(exc)}),
+                )
 
         return dict(self.counts)

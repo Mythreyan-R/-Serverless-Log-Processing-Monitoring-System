@@ -226,3 +226,22 @@ def test_handler_isolates_storage_exception_as_batch_failure() -> None:
 
     assert result["batchItemFailures"] == [{"itemIdentifier": "msg-1"}]
     assert result["metrics"]["ProcessingFailures"] == 1
+
+
+def test_handler_continues_when_cloudwatch_publish_fails() -> None:
+    class FailingCloudWatch:
+        def put_metric_data(self, **kwargs: Any) -> None:
+            raise RuntimeError("protocol mismatch")
+
+    store = InMemoryObjectStore()
+    result = lambda_handler(
+        _sqs_event([json.dumps(_valid_event(event_id="evt-cw-fail"))]),
+        None,
+        object_store=store,
+        cloudwatch_client=FailingCloudWatch(),
+        raw_bucket="r",
+        processed_bucket="p",
+    )
+
+    assert result["batchItemFailures"] == []
+    assert result["summary"]["processed"] == 1
