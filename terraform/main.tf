@@ -135,8 +135,8 @@ resource "aws_iam_role" "lambda_exec" {
 
 data "aws_iam_policy_document" "lambda_permissions" {
   statement {
-    sid     = "SQSConsume"
-    effect  = "Allow"
+    sid    = "SQSConsume"
+    effect = "Allow"
     actions = [
       "sqs:ReceiveMessage",
       "sqs:DeleteMessage",
@@ -146,8 +146,8 @@ data "aws_iam_policy_document" "lambda_permissions" {
   }
 
   statement {
-    sid     = "S3RawWrite"
-    effect  = "Allow"
+    sid    = "S3RawWrite"
+    effect = "Allow"
     actions = [
       "s3:PutObject",
     ]
@@ -155,8 +155,8 @@ data "aws_iam_policy_document" "lambda_permissions" {
   }
 
   statement {
-    sid     = "S3ProcessedReadWrite"
-    effect  = "Allow"
+    sid    = "S3ProcessedReadWrite"
+    effect = "Allow"
     actions = [
       "s3:GetObject",
       "s3:HeadObject",
@@ -171,8 +171,8 @@ data "aws_iam_policy_document" "lambda_permissions" {
   }
 
   statement {
-    sid     = "CloudWatchLogs"
-    effect  = "Allow"
+    sid    = "CloudWatchLogs"
+    effect = "Allow"
     actions = [
       "logs:CreateLogStream",
       "logs:PutLogEvents",
@@ -296,16 +296,16 @@ resource "aws_cloudwatch_dashboard" "ops" {
   dashboard_body = jsonencode({
     widgets = [
       {
-        type       = "metric"
-        x          = 0
-        y          = 0
-        width      = 12
-        height     = 6
+        type   = "metric"
+        x      = 0
+        y      = 0
+        width  = 12
+        height = 6
         properties = {
-          title   = "Log Processing Volume"
-          region  = var.aws_region
-          stat    = "Sum"
-          period  = 300
+          title  = "Log Processing Volume"
+          region = var.aws_region
+          stat   = "Sum"
+          period = 300
           metrics = [
             [var.cloudwatch_namespace, "EventsReceived"],
             [var.cloudwatch_namespace, "EventsProcessed"],
@@ -314,16 +314,16 @@ resource "aws_cloudwatch_dashboard" "ops" {
         }
       },
       {
-        type       = "metric"
-        x          = 12
-        y          = 0
-        width      = 12
-        height     = 6
+        type   = "metric"
+        x      = 12
+        y      = 0
+        width  = 12
+        height = 6
         properties = {
-          title   = "Errors, Malformed & Failures"
-          region  = var.aws_region
-          stat    = "Sum"
-          period  = 300
+          title  = "Errors, Malformed & Failures"
+          region = var.aws_region
+          stat   = "Sum"
+          period = 300
           metrics = [
             [var.cloudwatch_namespace, "WarningEvents"],
             [var.cloudwatch_namespace, "ErrorEvents"],
@@ -333,16 +333,16 @@ resource "aws_cloudwatch_dashboard" "ops" {
         }
       },
       {
-        type       = "metric"
-        x          = 0
-        y          = 6
-        width      = 12
-        height     = 6
+        type   = "metric"
+        x      = 0
+        y      = 6
+        width  = 12
+        height = 6
         properties = {
-          title   = "SQS Queue & DLQ Depth"
-          region  = var.aws_region
-          stat    = "Maximum"
-          period  = 300
+          title  = "SQS Queue & DLQ Depth"
+          region = var.aws_region
+          stat   = "Maximum"
+          period = 300
           metrics = [
             ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", aws_sqs_queue.logs.name],
             ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", aws_sqs_queue.dlq.name],
