@@ -159,6 +159,20 @@ To target LocalStack with Terraform, copy `terraform/localstack_override.tf.exam
   - `ecommerce-logs-dlq`: **1** message redriven (`evt-transient-retry`, `payment-service`)
   - CloudWatch log group `/aws/lambda/ecommerce-log-processor` created; EMF metric JSON logs emitted for every batch. *(Note: `boto3 1.45.6` defaults CloudWatch `PutMetricData` to `smithy-rpc-v2-cbor`, which LocalStack `3.8.1` rejects; `lambda/metrics.py` logs a warning and continues without aborting ingestion.)*
 
+### Screenshots
+
+#### GitHub Actions CI Pipeline (All 3 Jobs Passing)
+![GitHub Actions passing CI pipeline](docs/screenshots/github-actions-passing.png)
+
+#### Offline SQS → Lambda → S3 → DLQ Simulation
+![Offline SQS to Lambda to S3 and DLQ simulation output](docs/screenshots/offline-pipeline-dlq.png)
+
+#### Linting & Unit Tests (`flake8` + `pytest`, 24/24 Passed)
+![flake8 and pytest output](docs/screenshots/pytest-and-flake8.png)
+
+#### LocalStack Community 3.8.1 (Docker) End-to-End Run
+![LocalStack Docker verification output](docs/screenshots/localstack-docker-run.png)
+
 ### Sample Processed Error Record
 
 Full file: [sample_processed_record.json](samples/sample_processed_record.json)
