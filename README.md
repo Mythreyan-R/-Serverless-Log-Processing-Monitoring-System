@@ -2,7 +2,7 @@
 
 An event-driven e-commerce log processing pipeline built with **Python**, **AWS Lambda**, **Amazon S3**, **Amazon SQS (+ DLQ)**, **CloudWatch concepts**, **Terraform**, **LocalStack Community**, and **GitHub Actions** — designed to run completely free with zero paid cloud deployment required.
 
-> **Important Simulation Note:** All verified runs and sample outputs in this repository were executed **locally using a Python SQS/S3/DLQ simulator** (with optional **LocalStack Community** support via Docker Compose) — **not** on a live AWS account. Terraform definitions are provided for repeatable IaC and CI validation (`fmt`, `init -backend=false`, `validate`).
+> **Important Simulation Note:** All verified runs and sample outputs in this repository were executed **locally using a Python SQS/S3/DLQ simulator and LocalStack Community `3.8.1` (Docker)** — **not** on a live AWS account. Terraform definitions are provided for repeatable IaC and CI validation (`fmt`, `init -backend=false`, `validate`).
 
 ## Architecture & Event Flow
 
@@ -142,12 +142,22 @@ To target LocalStack with Terraform, copy `terraform/localstack_override.tf.exam
 ## Verified Evidence (Offline Simulation)
 
 - **Linter:** `flake8 .` passed with 0 errors.
-- **Tests:** `pytest` passed **23/23** tests (covering schema validation, error categorization, date/service S3 keys, CloudWatch metric emission, idempotency/deduplication, malformed payloads, transient retries, DLQ redrive after 3 attempts, and daily summary generation).
+- **Tests:** `pytest` passed **24/24** tests (covering schema validation, error categorization, date/service S3 keys, CloudWatch metric emission + publish-failure resilience, idempotency/deduplication, malformed payloads, transient retries, DLQ redrive after 3 attempts, and daily summary generation).
 - **Offline run outcomes** (20 valid events + 1 malformed JSON + 1 missing fields + 1 duplicate + 1 transient retry error):
   - `processed`: **20** (11 `INFO`, 5 `WARNING`, 4 `ERROR` across `auth`, `database`, `payment`, `validation`)
   - `rejected`: **2** (`malformed_json`: 1, `missing_fields`: 1)
   - `duplicate`: **1** (skipped via `dedup/<event_id>.json`)
   - `failed` (retried): **3** attempts → **1** message moved to the DLQ
+
+### Verified Evidence (LocalStack Community 3.8.1 via Docker)
+
+- Bootstrapped `ecommerce-logs-raw`, `ecommerce-logs-processed`, `ecommerce-logs-queue` (`maxReceiveCount = 3`), `ecommerce-logs-dlq`, and `/aws/lambda/ecommerce-log-processor`.
+- Published **24** events to LocalStack SQS & S3 and consumed across 3 retry passes (12s visibility timeout).
+- Confirmed in LocalStack:
+  - `ecommerce-logs-raw`: **23** objects
+  - `ecommerce-logs-processed`: `dedup`: **20**, `errors`: **4**, `processed`: **20**, `rejected`: **2**
+  - `ecommerce-logs-dlq`: **1** message redriven (`evt-transient-retry`, `payment-service`)
+  - CloudWatch log group `/aws/lambda/ecommerce-log-processor` created; EMF metric JSON logs emitted for every batch. *(Note: `boto3 1.45.6` defaults CloudWatch `PutMetricData` to `smithy-rpc-v2-cbor`, which LocalStack `3.8.1` rejects; `lambda/metrics.py` logs a warning and continues without aborting ingestion.)*
 
 ### Sample Processed Error Record
 
